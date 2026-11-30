@@ -1,4 +1,4 @@
-import random, string
+import random, string, datetime
 
 # #1 დაწერეთ პაროლის გენერატორი.
 # დავალების შესრულებაში დაგეხმარებათ: random მოდული, while ან for ციკლი, list, სტრიქონის ფორმატირება.
@@ -55,8 +55,8 @@ import random, string
 
 # def password_check(password):
 #     score = 0
-#     password_as_list = password.split()
-#     length = len(password_as_list)    
+#     password_as_list = list(password)
+#     length = len(password_as_list)
 #     if length >= 12:
 #         score += 2
 #     if any(char.isdigit() for char in password):
@@ -87,35 +87,152 @@ import random, string
 # სანამ სიგრძე არ გახდება მომხმარებლის მიერ შემოყვანილი რიცხვი, აუცილებლად უნდა შემოიტანოს რიცხვი, სხვა რამის შემოტანის დროს უნდა შემოწმდეს რა შემოიტანა მომხმარებელმა 
 # და უნდა დაუსახელო აღნიშნული და უთხრა რომ მხოლოდ რიცხვი შემოიტანოს. მაგ: შემოიტანა სიმბოლო, უნდა უთხრა შენ შემოიტანე სიმბოლო არასწორია, მხოლოდ რიცხვი!
 
-fibonacci = [0,1]
-fibonacci_length = 0
+# fibonacci = [0,1]
+# fibonacci_length = 0
+# while fibonacci_length == 0:
+#     user_input = input("Enter Fibonacci Length: ")
+#     if user_input.isalpha():
+#         print("შენ შემოიტანე ასობგერა. არასწორია, მხოლოდ რიცხვი!")
+#     elif not (user_input.isalpha() or user_input.isdigit()):
+#         print("შენ შემოიტანე სიმბოლო არასწორია, მხოლოდ რიცხვი!")
+#     elif user_input.isdigit():
+#         if int(user_input) < 3:
+#             print("რიცხვი უნდა იყოს მინიმუ 3")
+#         else:
+#             fibonacci_length = int(user_input)
+#             break
+#     else:
+#         print("შემოიტანე მხოლოდ რიცხვი!")
+
+# while len(fibonacci) < fibonacci_length:
+#     fibonacci.append((fibonacci[-1] + fibonacci[-2]))
+
+# print(f"Fibonacci Number: {fibonacci}")
+
+ #4 პალინდრომი ამოცანა: შეამოწმე, არის თუ არა შეყვანილი ტექსტი პალინდრომი (მხოლოდ ასოები/ციფრები). 
+ # თუ არაა, შესთავაზე ყველაზე ახლო პალინდრომი ერთი სიმბოლოს ჩასმით/წაშლით.
+
+# def check_polindrom(word_to_check):
+#     as_list = list(word_to_check)
+#     rev = list(reversed(as_list)) 
+#     change_count = 0
+#     for index, char  in enumerate(as_list):
+#         if index < len(as_list) / 2:
+#             if as_list[index] == rev[index]:
+#                 continue
+#             else: 
+#                 as_list[index] = rev[index]
+#                 change_count += 1
+#     if change_count == 0:
+#         return "The Word is Polindrom"
+#     elif change_count == 1:
+#         return f"Word isn't polindrom, Nearest polidnrom is {"".join(as_list)}"
+#     else:
+#         return f"Word isn't polindrom, No Polindrom with 1 change only"
+
+# output = check_polindrom("laopl")
+# print(output)
+
+
+
+
+
+#5 ზედმეტსახელების გენერატორი
+# მომხმარებელს შემოაქვს მხოლოდ ერთი სიტყვა(სხვა შემთხვევები დაბლოკე) და შენ სთავაზობ 5
+# ზედმეტსახელს ამ სიტყვასთან კავშირში.
+
+
+# while True:
+#     nicknames_list = []
+#     user_word = input("შეიყვანეთ მხოლოდ 1 სიტყვა: ")
+#     if not user_word.isalpha():
+#         print("შეიყვანეთ მხოლოდ სიტყვა!!!")
+#     else:
+#         nicknames_list.append(user_word + "_" + user_word)
+#         nicknames_list.append("_".join([user_word,str(datetime.datetime.now().year)]))
+#         as_list = list(user_word)
+#         nicknames_list.append("_".join([user_word,"".join(list(reversed(as_list)))]))
+#         nicknames_list.append("_".join([user_word,user_word[:2]]))
+#         nicknames_list.append("_".join([user_word,user_word[-2:]]))
+        
+#     for index, nickname in enumerate(nicknames_list):
+#         print(f"nickname version {index + 1}: {nickname}")
+#     break
+
+
+
+#6 სორტირება
+# მომხმარებელს შემოჰყავს რიცხვები თითო გამოტოვებით, (ულიმიტოდ რამდენიც უნდა) პროგრამა
+# სთავაზობს როგორ უნდა რომ დაუსორტირდეს აღნიშნული: კლებადობით, ზრდადობით, random-ად,
+# მხოლოდ უნიკალური მონაცემები დატოვოს. რომელსაც აირჩევს უნდა გამოვიდეს ზუსტად ისე
+# დალაგებული სია.
+
 while True:
-    if fibonacci_length != 0:
-        break
-    user_input = input("Enter Fibonacci Length: ")
-    if user_input.isalpha():
-        print("შენ შემოიტანე ასობგერა. არასწორია, მხოლოდ რიცხვი!")
-    elif not (user_input.isalpha() or user_input.isdigit()):
-        print("შენ შემოიტანე სიმბოლო არასწორია, მხოლოდ რიცხვი!")
-    elif user_input.isdigit():
-        if int(user_input) < 3:
-            print("რიცხვი უნდა იყოს მინიმუ 3")
+    number_input = input("რიცხვები თითო გამოტოვებით: ")
+    as_list = number_input.rstrip().split(" ")
+    if len(as_list) == 1:
+        print("შეიყვანეთ თითო გამოტოვებით")
+        continue
+    elif any(not num.isdigit() for num in as_list):
+        print("შეიყვანეთ მხოლოდ რიცხვები გამოტოვებით")
+        continue
+    for index, num in enumerate(as_list): 
+        as_list[index] = int(num)    
+    while True:
+        sort_choise = input("შეიყვანეთ სასურველი რიგითობის შესაბამისი ციფრი: \n1. კლებადობით \n2. ზრდადობით \n3. Random \n4. მხოლოდ უნიკალურები\n")
+        if not sort_choise.isdigit():
+            print("შეიყვანეთ მხოლდო ციფრი")
+            continue
+        elif int(sort_choise) not in range(1,5):
+            print("შეიყვანეთ მხოლდო 1-დან 4-მდე")
+            continue
         else:
-            fibonacci_length = int(user_input)
-            break
-    else:
-        print("შემოიტანე მხოლოდ რიცხვი!")
+            match int(sort_choise):
+                case 1:
+                    as_list.sort(reverse = True)
+                case 2:
+                    as_list.sort()
+                case 3:
+                    random.shuffle(as_list)
+                case 4:
+                    as_list = set(as_list)
+        print(" ".join(list(map(str, (as_list)))))
+        break
+    break
+    
 
-print("len: ", len(fibonacci))
-print("use: ", fibonacci_length)
 
-while len(fibonacci) < fibonacci_length:
-    print("second loop")
-    fibonacci.append((fibonacci[-1] + fibonacci[-2]))
 
-print(f"Fibonacci Number: {fibonacci}")
+#7 ტექსტის ფილტრი
+# მომხმარებელი შეჰყავს ტექსტი.
+# ამოცანა: პროგრამამ უნდა წაშალოს ყველა ციფრი და სიმბოლო, დატოვოს მხოლოდ ასოები და
+# სივრცეები.
 
- 
+
+
+#8 პირამიდა
+# მომხმარებელი შეჰყავს რიცხვების სია (მაგ. 3,5,7,2).
+# ამოცანა: შექმენი “პირამიდა”, სადაც ყოველი ახალი რიგი ზემოთაა წინა ორი რიცხვის ჯამი.
+# 3 5 7 2
+# 8 12 9
+# 20 21
+# 41
+
+
+
+#9 მომხმარებელი შეჰყავს ნებისმიერი ტექსტი, მოძებნე, რომელი სიტყვა მეორდება ტექსტში ყველაზე
+# მეტჯერ. მაგ: "Python is great and python is easy" → ყველაზე ხშირია
+# "python". თუ ორი ან მეტი სიტყვაა ტოლი, დააბრუნე ყველა.
+
+
+#10 მომხმარებელს შეჰყავს წინადადება, ამოცანა: გამოიანგარიშე თითოეული სიტყვის სიგრძე და
+# დააბრუნე dictionary
+# მაგალითად: "Python is fun" → {"Python": 6, "is": 2, "fun": 3}
+
+
+
+
+
 
 
 
