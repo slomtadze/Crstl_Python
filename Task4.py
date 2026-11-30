@@ -167,38 +167,38 @@ import random, string, datetime
 # მხოლოდ უნიკალური მონაცემები დატოვოს. რომელსაც აირჩევს უნდა გამოვიდეს ზუსტად ისე
 # დალაგებული სია.
 
-while True:
-    number_input = input("რიცხვები თითო გამოტოვებით: ")
-    as_list = number_input.rstrip().split(" ")
-    if len(as_list) == 1:
-        print("შეიყვანეთ თითო გამოტოვებით")
-        continue
-    elif any(not num.isdigit() for num in as_list):
-        print("შეიყვანეთ მხოლოდ რიცხვები გამოტოვებით")
-        continue
-    for index, num in enumerate(as_list): 
-        as_list[index] = int(num)    
-    while True:
-        sort_choise = input("შეიყვანეთ სასურველი რიგითობის შესაბამისი ციფრი: \n1. კლებადობით \n2. ზრდადობით \n3. Random \n4. მხოლოდ უნიკალურები\n")
-        if not sort_choise.isdigit():
-            print("შეიყვანეთ მხოლდო ციფრი")
-            continue
-        elif int(sort_choise) not in range(1,5):
-            print("შეიყვანეთ მხოლდო 1-დან 4-მდე")
-            continue
-        else:
-            match int(sort_choise):
-                case 1:
-                    as_list.sort(reverse = True)
-                case 2:
-                    as_list.sort()
-                case 3:
-                    random.shuffle(as_list)
-                case 4:
-                    as_list = set(as_list)
-        print(" ".join(list(map(str, (as_list)))))
-        break
-    break
+# while True:
+#     number_input = input("რიცხვები თითო გამოტოვებით: ")
+#     as_list = number_input.rstrip().split(" ")
+#     if len(as_list) == 1:
+#         print("შეიყვანეთ თითო გამოტოვებით")
+#         continue
+#     elif any(not num.isdigit() for num in as_list):
+#         print("შეიყვანეთ მხოლოდ რიცხვები გამოტოვებით")
+#         continue
+#     for index, num in enumerate(as_list): 
+#         as_list[index] = int(num)    
+#     while True:
+#         sort_choise = input("შეიყვანეთ სასურველი რიგითობის შესაბამისი ციფრი: \n1. კლებადობით \n2. ზრდადობით \n3. Random \n4. მხოლოდ უნიკალურები\n")
+#         if not sort_choise.isdigit():
+#             print("შეიყვანეთ მხოლდო ციფრი")
+#             continue
+#         elif int(sort_choise) not in range(1,5):
+#             print("შეიყვანეთ მხოლდო 1-დან 4-მდე")
+#             continue
+#         else:
+#             match int(sort_choise):
+#                 case 1:
+#                     as_list.sort(reverse = True)
+#                 case 2:
+#                     as_list.sort()
+#                 case 3:
+#                     random.shuffle(as_list)
+#                 case 4:
+#                     as_list = set(as_list)
+#         print(" ".join(list(map(str, (as_list)))))
+#         break
+#     break
     
 
 
@@ -208,26 +208,88 @@ while True:
 # ამოცანა: პროგრამამ უნდა წაშალოს ყველა ციფრი და სიმბოლო, დატოვოს მხოლოდ ასოები და
 # სივრცეები.
 
-
+# while True:
+#     user_text = input("შეიყვანეთ ტექსტი ან მიუთითეთ 'exit': ")
+#     if user_text == "exit":
+#         break
+#     output_list = []
+#     for char in user_text:
+#         if char.isdigit() or char == " ":        
+#             output_list.append(char)
+            
+#     user_text = ("".join(output_list))
+#     print(user_text)
 
 #8 პირამიდა
 # მომხმარებელი შეჰყავს რიცხვების სია (მაგ. 3,5,7,2).
 # ამოცანა: შექმენი “პირამიდა”, სადაც ყოველი ახალი რიგი ზემოთაა წინა ორი რიცხვის ჯამი.
-# 3 5 7 2
-# 8 12 9
-# 20 21
-# 41
+# 3 5 7 2 1 2
+# 8 12 9 3 3
+# 20 21 12 6
+# 41 33 18
+# 74 51
+# 125
 
+# while True:
+#     user_input = input("შეიყვანეთ მიმდევრობა (მაგ: 5,6,7 ...) ან მიუთითეთ 'exit': ")
+#     if user_input == "exit":
+#         break
+#     as_list = user_input.split(",")
+#     if len(as_list) == 1:
+#         print("შეიყვანეთ შესაბამისი ფორმატით!")
+#         continue
+#     if any((not num.isdigit() for num in as_list)):
+#         print("შეიყვანეთ მხოლოდ ციფრები")
+#         continue 
+#     pyramid = [list(int(num) for num in as_list)]
+    
+#     while len(as_list) > 1:
+#         row = []
+#         for i in range(len(as_list) - 1):
+#             row.append(int(as_list[i]) + int(as_list[i + 1]))
+#         pyramid.append(row)
+#         as_list = row
+#     [print(lst) for lst in pyramid]
+#     break 
 
 
 #9 მომხმარებელი შეჰყავს ნებისმიერი ტექსტი, მოძებნე, რომელი სიტყვა მეორდება ტექსტში ყველაზე
 # მეტჯერ. მაგ: "Python is great and python is easy" → ყველაზე ხშირია
 # "python". თუ ორი ან მეტი სიტყვაა ტოლი, დააბრუნე ყველა.
 
+# while True:
+#     sentence = input("შიეყვანეთ წინადადება:")
+#     sentence_as_list = sentence.lower().split(" ")
+#     if len(sentence_as_list) == 1:
+#         print("შეიყვანეთ 1-ზე მეტი სიტყვა")
+#         continue
+#     counts = {}
+#     for word in sentence_as_list:
+#         if word in counts:
+#             counts[word] += 1
+#         else:
+#             counts[word] = 1
+#     max_count = max(counts.values())
+#     max_count_words = []
+#     for word, count in counts.items():
+#         if count == max_count:
+#             max_count_words.append(word) 
+#     print(f"ყველაზე ხშირი სიტყვებია: {", ".join(max_count_words)}")
+#     break
+
 
 #10 მომხმარებელს შეჰყავს წინადადება, ამოცანა: გამოიანგარიშე თითოეული სიტყვის სიგრძე და
 # დააბრუნე dictionary
 # მაგალითად: "Python is fun" → {"Python": 6, "is": 2, "fun": 3}
+
+# while True:
+#     sentence = input("შიეყვანეთ წინადადება:")
+#     sentence_as_list = sentence.split(" ")
+#     output_dict = {}
+#     for word in sentence_as_list:
+#         output_dict[word] = len(word)
+#     print(output_dict)
+#     break
 
 
 
