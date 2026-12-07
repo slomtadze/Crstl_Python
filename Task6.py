@@ -100,23 +100,23 @@ import logging
 # არა წაგებულს და კიდევ გააგორებს თუ არა, თუ უარია ვამთავრებთ, თუ თანახმაა
 # იგივე ლოგიკა უნდა გაგრძელდეს სანამ უარს არ იტყვის ერთ-ერთი.
 
-while True:
-    gamer_1 = random.randint(1,6)
-    gamer_2 = random.randint(1,6)
-    print(f"'Gamer 1' {gamer_1} : {gamer_2} 'Gamer 2'")    
-    if gamer_1 == gamer_2:
-            print("IT's a Draw. Again!")
-            continue    
-    winner = "Gamer 1" if gamer_1 > gamer_2 else "Gamer 2"
-    print(f"{winner} Wins!")
-    while True:
-        new_game = input(F"{winner} Next game? (y/n): ")
-        if new_game == "y" or new_game == "n":
-            break
-        else:
-            print("Only 'y' or 'n'") 
-    if new_game == "n":
-        break
+# while True:
+#     gamer_1 = random.randint(1,6)
+#     gamer_2 = random.randint(1,6)
+#     print(f"'Gamer 1' {gamer_1} : {gamer_2} 'Gamer 2'")    
+#     if gamer_1 == gamer_2:
+#             print("IT's a Draw. Again!")
+#             continue    
+#     winner = "Gamer 1" if gamer_1 > gamer_2 else "Gamer 2"
+#     print(f"{winner} Wins!")
+#     while True:
+#         new_game = input(F"{winner} Next game? (y/n): ")
+#         if new_game == "y" or new_game == "n":
+#             break
+#         else:
+#             print("Only 'y' or 'n'") 
+#     if new_game == "n":
+#         break
     
     
 
